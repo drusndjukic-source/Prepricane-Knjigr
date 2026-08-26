@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prepričano — Knjige jednostavno</title>
+<meta name="description" content="Sajt za kratke i jasne prepričane knjige, likove, teme i poruke.">
+<style>
+:root{--bg:#f6f1e8;--paper:#fffdf8;--ink:#24211d;--muted:#716b62;--accent:#8b4b2f;--line:#ddd4c7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;line-height:1.65}
+a{text-decoration:none;color:inherit}.wrap{max-width:1050px;margin:auto;padding:0 20px}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav{height:70px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:25px;font-weight:700}.logo span{color:var(--accent)}
+.links{display:flex;gap:24px;font:15px system-ui,sans-serif;color:var(--muted)}
+.hero{padding:85px 0 70px;text-align:center}.label{text-transform:uppercase;letter-spacing:3px;font:12px system-ui,sans-serif;color:var(--accent);font-weight:800}
+h1{font-size:clamp(48px,8vw,86px);line-height:.98;letter-spacing:-3px;margin:18px 0}.hero p{font-size:20px;color:var(--muted);max-width:650px;margin:auto}
+.search{margin:35px auto 0;max-width:620px;display:flex}.search input{width:100%;padding:16px 18px;border:1px solid var(--line);border-radius:12px 0 0 12px;background:white;font:16px system-ui,sans-serif;outline:none}.search button{padding:0 22px;border:0;background:var(--accent);color:white;border-radius:0 12px 12px 0;font-weight:700}
+section{padding:60px 0}.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.section-title h2{font-size:40px;margin:0;letter-spacing:-1px}.section-title span{color:var(--muted);font:14px system-ui,sans-serif}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.book{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.2s}.book:hover{transform:translateY(-4px);box-shadow:0 12px 30px #4a332011}.book .num{font:12px system-ui,sans-serif;color:var(--accent);font-weight:800}.book h3{font-size:27px;margin:10px 0 2px}.author{color:var(--muted);font-style:italic}.book p{color:#5e584f}.tag{display:inline-block;background:#eee5d8;color:#74513e;padding:5px 9px;border-radius:99px;font:12px system-ui,sans-serif;margin-top:8px}
+.feature{background:#2c2925;color:#fffaf2;border-radius:25px;padding:45px}.feature .label{color:#d8a07f}.feature h2{font-size:40px;margin:10px 0}.feature p{color:#d6cec3;max-width:750px}.btn{display:inline-block;background:#fffaf2;color:#2c2925;padding:11px 16px;border-radius:10px;font:700 14px system-ui,sans-serif;margin-top:10px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:18px}.info article{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:25px}.info h3{margin-top:0;font-size:23px}.info p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font:13px system-ui,sans-serif}
+.hidden{display:none}
+@media(max-width:760px){.links{display:none}.grid,.info{grid-template-columns:1fr}.hero{padding:60px 0}.search button{padding:0 14px}.section-title h2{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<div class="logo">Pre<span>pričano</span>.</div>
+<div class="links"><a href="#knjige">Knjige</a><a href="#kako">Kako radi</a><a href="#o-sajtu">O sajtu</a></div>
+</nav></div></header>
+
+<main class="wrap">
+<section class="hero">
+<div class="label">Čitaj pametnije</div>
+<h1>Knjige.<br>Prepričane jednostavno.</h1>
+<p>Radnja, likovi, teme i poruke knjiga — jasno složeno na jednom mestu za brzo učenje i ponavljanje.</p>
+<div class="search"><input id="search" placeholder="Pretraži knjigu ili autora..." aria-label="Pretraži"><button onclick="findBooks()">Traži</button></div>
+</section>
+
+<section id="knjige">
+<div class="section-title"><h2>Izabrane knjige</h2><span id="count">3 primera</span></div>
+<div class="grid" id="books">
+<a class="book" href="prepricano-knjige/na-drini-cuprija.html" data-search="na drini cuprija ivo andric">
+<div class="num">01 · ROMAN</div><h3>Na Drini ćuprija</h3><div class="author">Ivo Andrić</div>
+<p>Hronika mosta u Višegradu i ljudi čiji su životi povezani sa njim kroz različite istorijske periode.</p><span class="tag">Prepričano</span>
+</article>
+<a class="book" href="prepricano-knjige/decaci-pavlove-ulice.html" data-search="djecaci pavlove ulice ferenc molnar decaci">
+<div class="num">02 · ROMAN</div><h3>Dečaci Pavlove ulice</h3><div class="author">Ferenc Molnar</div>
+<p>Priča o dečacima, prijateljstvu, pripadanju i sukobu dve družine oko prostora za igru.</p><span class="tag">Prepričano</span>
+</article>
+<a class="book" href="prepricano-knjige/mali-princ.html" data-search="mali princ antoan de sent egzuperi saint exupery">
+<div class="num">03 · NOVELA</div><h3>Mali princ</h3><div class="author">Antoan de Sent-Egziperi</div>
+<p>Dečak sa male planete putuje kroz svemir i susreće različite likove, učeći o odnosima i životu.</p><span class="tag">Prepričano</span>
+</article>
+</div>
+<p id="noResults" class="hidden" style="color:var(--muted);margin-top:25px">Nema rezultata za taj pojam.</p>
+</section>
+
+<section>
+<div class="feature">
+<div class="label">Kako izgleda prepričavanje</div>
+<h2>Ne samo „šta se desilo“.</h2>
+<p>Svaka knjiga može da bude organizovana u jasne celine: kratak sadržaj, detaljnije prepričavanje, glavni likovi, mesto i vreme radnje, teme, ideje i poruka dela.</p>
+<a class="btn" href="#kako">Saznaj više</a>
+</div>
+</section>
+
+<section id="kako">
+<div class="section-title"><h2>Zašto ovaj format?</h2></div>
+<div class="info">
+<article><h3>📖 Brzo ponavljanje</h3><p>Umesto da tražiš najvažnije informacije kroz više stranica, ključne stvari su pregledno izdvojene.</p></article>
+<article><h3>🎓 Za školu</h3><p>Može da posluži kao pomoć pri učenju, pripremi časa ili ponavljanju nakon čitanja originalnog dela.</p></article>
+<article><h3>👤 Likovi i odnosi</h3><p>Glavni likovi i njihove uloge mogu biti izdvojeni posebno radi lakšeg razumevanja dela.</p></article>
+<article><h3>💡 Teme i poruke</h3><p>Na kraju se mogu izdvojiti glavne teme, ideje i poruke koje delo obrađuje.</p></article>
+</div>
+</section>
+
+<section id="o-sajtu">
+<div class="section-title"><h2>O sajtu</h2></div>
+<div class="feature">
+<p style="font-size:19px">Prepričano je zamišljeno kao jednostavna digitalna biblioteka za učenike i čitaoce. Kasnije možemo dodati desetine ili stotine naslova, kategorije, stranice za svaku knjigu i naprednu pretragu.</p>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Prepričano · Napravljeno za učenje i ponavljanje.</div></footer>
+
+<script>
+function findBooks(){
+ const q=document.getElementById('search').value.toLowerCase().trim();
+ const cards=[...document.querySelectorAll('.book')];
+ let visible=0;
+ cards.forEach(c=>{const ok=!q||c.dataset.search.includes(q);c.style.display=ok?'block':'none';if(ok)visible++});
+ document.getElementById('count').textContent=visible+' '+(visible===1?'rezultat':'rezultata');
+ document.getElementById('noResults').classList.toggle('hidden',visible!==0);
+}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')findBooks()});
+</script>
+</body>
+</html>
